@@ -1,0 +1,48 @@
+@{
+    ViewData["Title"] = "Login";
+    Layout = "_Layout";
+}
+
+<div class="auth-container">
+    <div class="glass-card">
+        <div class="title-section">
+            <div style="font-size: 3rem; margin-bottom: 0.5rem;">⚡</div>
+            <h1>StudentPredict AI</h1>
+            <p>Smart student performance prediction</p>
+        </div>
+
+        <div style="display: flex; background: rgba(255, 255, 255, 0.05); border-radius: 12px; padding: 4px; margin-bottom: 2rem;">
+            <a href="/Account/Login" style="flex: 1; text-align: center; padding: 8px; border-radius: 8px; background: var(--primary); color: white; text-decoration: none; font-weight: 600;">Sign In</a>
+            <a href="/Account/Register" style="flex: 1; text-align: center; padding: 8px; border-radius: 8px; color: var(--text-secondary); text-decoration: none; font-weight: 600;">Sign Up</a>
+        </div>
+
+        <form action="/Account/Login" method="post">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <div style="position: relative;">
+                    <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-secondary);">👤</span>
+                    <input type="text" id="username" name="username" class="form-input" style="padding-left: 40px;" placeholder="Username" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div style="position: relative;">
+                    <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-secondary);">🔒</span>
+                    <input type="password" id="password" name="password" class="form-input" style="padding-left: 40px;" placeholder="Password" required>
+                </div>
+            </div>
+
+            @if (ViewBag.Error != null)
+            {
+                <p style="color: var(--secondary); text-align: center; font-size: 0.8rem; margin-top: 1rem;">@ViewBag.Error</p>
+            }
+
+            <button type="submit" class="btn-primary">🚪 Sign In</button>
+        </form>
+
+        <div class="auth-links">
+            Don't have an account? <a href="/Account/Register">Create Account</a>
+        </div>
+    </div>
+</div>

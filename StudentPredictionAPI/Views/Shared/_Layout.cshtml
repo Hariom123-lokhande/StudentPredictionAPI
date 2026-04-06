@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - StudentPrediction</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="container" style="display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 2rem;">
+            <div style="font-weight: 800; font-size: 1.5rem; letter-spacing: -1px; color: white;">
+                🎓 STUDENT<span style="color: var(--accent);">PREDICT</span>
+            </div>
+            <div>
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <span style="color: var(--text-secondary); margin-right: 1.5rem;">Hello, @User.Identity.Name</span>
+                    <div style="display:inline-block;">
+                        <a href="/Account/Logout" class="btn-secondary" style="padding: 8px 16px; font-size: 0.9rem; text-decoration:none;">Logout 🚪</a>
+                    </div>
+                }
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="container">
+        @RenderBody()
+    </main>
+
+    <footer style="margin-top: auto; padding: 2rem; text-align: center; color: var(--text-secondary); font-size: 0.9rem;">
+        &copy; 2026 - StudentPrediction AI. All rights reserved.
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
